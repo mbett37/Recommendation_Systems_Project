@@ -1,19 +1,66 @@
-Recommendation Systems Project
+Amazon Product Recommendation System
+Overview
 
-This project explores different approaches to building recommendation systems using the Amazon product reviews dataset. The dataset contains ratings of electronic products but excludes review text or product details to avoid bias when building the models.
+Build a recommendation system using Amazon product reviews to suggest products to customers based on their past ratings. The project extracts insights from the data and evaluates multiple recommendation approaches.
 
-Project Overview
+Objective
 
-Goal: Build and evaluate different recommendation system models.
+Predict products a customer is likely to interact with.
 
-Dataset: Amazon electronics ratings (skewed toward higher ratings, i.e., 4s and 5s).
+Compare models to find the most effective recommendation method.
 
-Methods Implemented:
+Provide actionable insights for improving recommendations.
 
-Rank-Based Recommendation System
+Methodology
 
-Collaborative Filtering (User-User Similarity)
+Rank-Based System: Recommends top-rated and popular items. Simple baseline, non-personalized.
 
-Collaborative Filtering (Item-Item Similarity)
+Collaborative Filtering (Similarity-Based):
 
-Collaborative Filtering (Model-Based using S
+User-User: Personalized recommendations based on similar users.
+
+Item-Item: Recommends items similar to what the user liked; more scalable.
+
+Model-Based Collaborative Filtering (SVD):
+
+Matrix factorization to uncover latent features.
+
+Best RMSE and handles sparse interactions well.
+
+Key Findings
+
+Dataset skewed toward high ratings (4–5 stars).
+
+Optimized SVD achieved lowest RMSE → best prediction accuracy.
+
+Item-Item Similarity competitive for precision, recall, and explainable recommendations.
+
+Rank-Based useful as fallback for new users/items (cold start).
+
+Recommendations
+
+Use Optimized SVD for overall accuracy.
+
+Use Item-Item Similarity for explainable, diverse recommendations.
+
+Use Rank-Based System for cold-start scenarios.
+
+Future Work
+
+Explore NMF and hybrid approaches.
+
+Test different values of k for top-N recommendations.
+
+Consider additional metrics: MAE, coverage.
+
+Tools & Technologies
+
+Python: pandas, numpy, scikit-learn, surprise
+
+EDA, Rank-Based, Collaborative Filtering (User-User, Item-Item, SVD)
+
+Hyperparameter tuning and model evaluation
+
+Conclusion
+
+All models provide recommendations, but the Optimized SVD model stands out for prediction accuracy and handling sparse interactions, making it the recommended choice for this dataset.
